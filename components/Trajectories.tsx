@@ -45,46 +45,46 @@ const AnimatedShot: React.FC<{ shot: Shot; showTrajectories: boolean; isLocked: 
       meshRef.current.position.y = p1.y + (p2.y - p1.y) * alpha;
       meshRef.current.position.z = p1.z + (p2.z - p1.z) * alpha;
 
-      // Scale effect: grow as it flies, shrink at end
-      const scale = t < 0.1 ? t * 10 : (t > 0.9 ? (1 - t) * 10 : 1);
+      // Scale effect: maintain size
+      const scale = 1;
       meshRef.current.scale.setScalar(scale);
     }
   });
 
   return (
     <>
-      {/* The Ball - Only render when locked */}
+      {/* The Ball - Basketball Orange */}
       {isLocked && (
         <Trail
-          width={0.4} // Exact ball diameter for realistic "smear"
-          length={8} // Longer history for smoother flow
-          color={new THREE.Color(shot.isGoal ? COLORS.goalPoint : COLORS.missPoint)}
-          attenuation={(t) => t} // Linear taper to keep the trail visible longer
+          width={0.24} // diameter matching the sphere
+          length={4} 
+          color={new THREE.Color(shot.isGoal ? "orange" : "#ff4400")}
+          attenuation={(t) => t} 
         >
           <mesh ref={meshRef} castShadow receiveShadow>
-            <sphereGeometry args={[0.2, 32, 32]} />
-            <meshPhysicalMaterial 
-              color={shot.isGoal ? COLORS.goalPoint : COLORS.missPoint}
-              emissive={shot.isGoal ? COLORS.goalPoint : COLORS.missPoint}
-              emissiveIntensity={2} 
-              toneMapped={false}
-              roughness={0.2}
+            <sphereGeometry args={[0.12, 32, 32]} /> {/* Basketball radius approx 12cm (0.12m) */}
+            <meshStandardMaterial 
+              color="#e65100" // Darker orange
+              emissive="#aa4400"
+              emissiveIntensity={0.2} 
+              roughness={0.5}
               metalness={0.1}
-              clearcoat={1.0}
-              clearcoatRoughness={0.1}
             />
+            {/* Simple lines on the ball for texture detail if we wanted, but solid color is fine for now */}
           </mesh>
         </Trail>
       )}
+
+
       
       {/* The Static Trail (Conditional on showTrajectories) */}
       {showTrajectories && (
         <Line
           points={shot.trajectory}
           color={shot.isGoal ? COLORS.goalPoint : COLORS.missPoint}
-          lineWidth={2} // Thicker lines for better visibility
+          lineWidth={1} // Thinner lines
           transparent
-          opacity={0.3} // Higher opacity
+          opacity={0.15} // Lower opacity for better visibility of the ball
         />
       )}
 

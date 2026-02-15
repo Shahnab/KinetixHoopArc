@@ -28,7 +28,7 @@ const App: React.FC = () => {
         <Canvas
           shadows
           dpr={[1, 2]}
-          camera={{ position: [40, 40, 60], fov: 45, near: 0.1, far: 1000 }}
+          camera={{ position: [0, 25, 30], fov: 45, near: 0.01, far: 2000 }} // Closer camera
           gl={{ antialias: false, stencil: false, depth: true }} // Optimize for postprocessing
         >
           <Scene onCellHover={handleCellHover} showTrajectories={showTrajectories} />
@@ -40,8 +40,8 @@ const App: React.FC = () => {
         <div className="flex flex-col p-6 bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl space-y-4 transition-all duration-300 hover:bg-zinc-900/60 hover:border-white/20">
           
           <div className="flex items-center justify-between h-6">
-             <div className="text-[10px] font-bold tracking-[0.2em] text-yellow-400/80 uppercase">
-                Kinetix Goal Arc
+             <div className="text-[10px] font-bold tracking-[0.2em] text-orange-400/80 uppercase">
+                Kinetix Hoop Arc
              </div>
              <div className={`px-2 py-0.5 bg-red-500/20 border border-red-500/30 rounded-full text-[9px] text-red-400 font-bold tracking-wider transition-opacity duration-200 ${hoverInfo.isLocked ? 'opacity-100 animate-pulse' : 'opacity-0'}`}>
                  LOCKED
@@ -87,7 +87,7 @@ const App: React.FC = () => {
         <div className="px-5 py-3 bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-full shadow-xl flex items-center space-x-6">
           <div className="flex items-center space-x-2.5">
              <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"></div>
-             <span className="text-[10px] font-bold tracking-widest text-gray-300 uppercase">Goal</span>
+             <span className="text-[10px] font-bold tracking-widest text-gray-300 uppercase">Basket</span>
           </div>
           <div className="flex items-center space-x-2.5">
              <div className="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></div>

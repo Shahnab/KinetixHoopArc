@@ -84,21 +84,33 @@ export const Scene: React.FC<SceneProps> = ({ onCellHover, showTrajectories }) =
 
   return (
     <>
-      <color attach="background" args={['#02040a']} />
+      <color attach="background" args={['#050810']} /> {/* Very Dark Navy Arena Vibe */}
       
-      {/* Fog - Dark atmosphere around the bright pitch */}
-      <fog attach="fog" args={['#02040a', 20, 150]} />
+      {/* Fog - Cinematic Volumetric feel */}
+      <fog attach="fog" args={['#050810', 10, 60]} /> 
 
-      {/* Lighting: Stadium Floodlights */}
-      <ambientLight intensity={0.6} color={"#ffffff"} />
+      {/* Lighting: High Contrast Arena Lighting (Three Point Setup) */}
+      <ambientLight intensity={0.2} /> 
       
-      {/* Main floodlight from side */}
-      <directionalLight 
-        position={[20, 50, 20]} 
-        intensity={1.5} 
-        color="#ffffff"
+      {/* Key Light (Center Court, Warm) - Creates strong shadows */}
+      <spotLight 
+        position={[0, 25, 0]} 
+        intensity={2.8} 
+        angle={0.8}
+        penumbra={0.5}
         castShadow
+        shadow-mapSize-width={2048}
+        shadow-mapSize-height={2048}
+        shadow-bias={-0.0001}
+        color="#fffaf0"
       />
+
+      {/* Rim Lights (Blue Haze) - Highlights edges of players/hoop */}
+      <spotLight position={[-20, 15, -15]} intensity={1.5} color="#4c8bf5" angle={0.6} penumbra={1} />
+      <spotLight position={[20, 15, 15]} intensity={1.5} color="#ff4d4d" angle={0.6} penumbra={1} />
+
+      {/* Bounce Light (Soft Global) */}
+      <hemisphereLight groundColor={"#0a1f4a"} color={"#ffffff"} intensity={0.4} />
       
       {/* Fill light from opposite side */}
       <directionalLight 
@@ -109,26 +121,27 @@ export const Scene: React.FC<SceneProps> = ({ onCellHover, showTrajectories }) =
 
       <OrbitControls 
         makeDefault 
-        minPolarAngle={0} 
-        maxPolarAngle={Math.PI / 2.1} 
-        minDistance={10}
-        maxDistance={120}
+        minPolarAngle={Math.PI / 4} 
+        maxPolarAngle={Math.PI / 2.05} 
+        minDistance={5}
+        maxDistance={40}
         enablePan={true}
-        target={[0, 0, 0]}
+        target={[0, 2, 0]}
         dampingFactor={0.05}
       />
 
-      {/* Post Processing - Subtle bloom for the ball/overlays */}
+      {/* Post Processing - Cinema Look */}
       <EffectComposer disableNormalPass>
         <Bloom 
-            luminanceThreshold={0.6} 
+            luminanceThreshold={0.8} 
             mipmapBlur 
-            intensity={1.0} 
-            radius={0.4}
+            intensity={0.4} 
+            radius={0.6}
         />
+        {/* Add Vignette or Color Correction if available, but Bloom is good start */}
       </EffectComposer>
 
-      {/* Realistic Grass Ground */}
+      {/* Realistic Floor - High res texture simulation */}
       <group 
         onPointerMove={handlePointerMove}
         onClick={handlePointerClick}
